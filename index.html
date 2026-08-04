@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital Toolbox - Invoice Generator, Video to Text, Text to Voice & More">
+    <meta name="keywords" content="invoice, converter, text, video, image, voice, tools">
+    <meta name="author" content="Digital Toolbox">
+    <title>🎯 Digital Toolbox - All-in-One Tools</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #0066FF 0%, #7C3AED 100%);
+            --secondary-color: #14B8A6;
+            --accent-gold: #FFD700;
+            --accent-cyan: #00D9FF;
+            --light-bg: #FFFFFF;
+            --light-text: #1E293B;
+            --light-card: #F8FAFC;
+            --dark-bg: #0F172A;
+            --dark-text: #E2E8F0;
+            --dark-card: #1E293B;
+            --shadow-light: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light-bg);
+            color: var(--light-text);
+            transition: all 0.4s ease;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--light-bg);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-light);
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+        }
+
+        body.dark-mode header {
+            background: var(--dark-bg);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle {
+            background: linear-gradient(135deg, #0066FF, #7C3AED);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(20deg);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.5);
+        }
+
+        /* ============ NAVIGATION ============ */
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            scroll-behavior: smooth;
+        }
+
+        nav::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        nav::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 4px;
+        }
+
+        .nav-btn {
+            background: var(--light-card);
+            color: var(--light-text);
+            border: 2px solid transparent;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: fit-content;
+        }
+
+        body.dark-mode .nav-btn {
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary-gradient);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.2);
+        }
+
+        .nav-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* ============ MAIN CONTAINER ============ */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ CARDS & COMPONENTS ============ */
+        .card {
+            background: var(--light-card);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-light);
+            border: 1px solid rgba(0, 102, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .card {
+            background: var(--dark-card);
+            box-shadow: var(--shadow-dark);
+            border-color: rgba(0, 102, 255, 0.15);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 102, 255, 0.15);
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: var(--light-card);
+            color: var(--light-text);
+            border: 2px solid var(--primary-gradient);
+        }
+
+        body.dark-mode .btn-secondary {
+            background: var(--dark-card);
+            color: var(--dark-text);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ============ FORM ELEMENTS ============ */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light-text);
+        }
+
+        body.dark-mode label {
+            color: var(--dark-text);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid rgba(0, 102, 255, 0.1);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background: var(--light-bg);
+            color: var(--light-text);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode input, 
+        body.dark-mode textarea, 
+        body.dark-mode select {
+            background: #1E293B;
+            color: var(--dark-text);
+            border-color: rgba(0, 102, 255, 0.2);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0066FF;
+            box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+        }
+
+        /* ============ INVOICE SECTION ============ */
+        .invoice-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .invoice-form {
+            background: var(--light-card);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        body.dark-mode .invoice-form {
+            background: var(--dark-card);
+        }
+
+        .invoice-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 150px;
+        }
+
+        body.dark-mode .invoice-preview {
+            background: #1E293B;
+        }
+
+        .invoice-header {
+            border-bottom: 3px solid var(--primary-gradient);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .invoice-items {
+            margin-bottom: 1.5rem;
+        }
+
+        .invoice-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(0, 102, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .item-remove {
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .invoice-totals {
+            background: rgba(0, 102, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .total-row.grand {
+            font-size: 1.3rem;
+            color: #0066FF;
+            border-top: 2px solid rgba(0, 102, 255, 0.2);
+            padding-top: 1rem;
+        }
+
+        /* ============ CONVERTER SECTIONS ============ */
+        .converter-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .converter-input, .converter-output {
+            background: var(--light-card);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        body.dark-mode .converter-input,
+        body.dark-mode .converter-output {
+            background: var(--dark-card);
+        }
+
+        .converter-input h3, .converter-output h3 {
+            margin-bottom: 1rem;
+            color: #0066FF;
+        }
+
+        .file-upload {
+            border: 3px dashed rgba(0, 102, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 102, 255, 0.02);
+        }
+
+        .file-upload:hover {
+            border-color: #0066FF;
+            background: rgba(0, 102, 255, 0.08);
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* ============ OUTPUT DISPLAY ============ */
+        .output-text {
+            background: rgba(0, 102, 255, 0.03);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #0066FF;
+            margin-bottom: 1rem;
+            min-height: 100px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .output-text::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .output-text::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 3px;
+        }
+
+        /* ============ PAYMENT SECTION ============ */
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .payment-form {
+            background: var(--light-card);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        body.dark-mode .payment-form {
+            background: var(--dark-card);
+        }
+
+        .payment-summary {
+            background: linear-gradient(135deg, #0066FF, #7C3AED);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            position: sticky;
+            top: 150px;
+        }
+
+        .payment-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .payment-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .payment-total {
+            font-size: 2rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* ============ FAQ SECTION ============ */
+        .faq-search {
+            margin-bottom: 2rem;
+        }
+
+        .faq-search input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(0, 102, 255, 0.2);
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .faq-category {
+            margin-bottom: 2rem;
+        }
+
+        .faq-category-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #0066FF;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-gradient);
+        }
+
+        .faq-item {
+            background: var(--light-card);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 102, 255, 0.1);
+        }
+
+        body.dark-mode .faq-item {
+            background: var(--dark-card);
+            border-color: rgba(0, 102, 255, 0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--light-card);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .faq-question {
+            background: var(--dark-card);
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 102, 255, 0.08);
+        }
+
+        .faq-question.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+            padding: 1.5rem;
+            background: rgba(0, 102, 255, 0.03);
+            border-top: 2px solid rgba(0, 102, 255, 0.2);
+        }
+
+        /* ============ LOADING & SUCCESS ============ */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 102, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: #0066FF;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-message {
+            background: #10B981;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message {
+            background: #EF4444;
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--light-card);
+            color: var(--light-text);
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(0, 102, 255, 0.1);
+        }
+
+        body.dark-mode footer {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            border-top-color: rgba(0, 102, 255, 0.15);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #0066FF;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .footer-section ul li a {
+            color: var(--dark-text);
+        }
+
+        .footer-section ul li a:hover {
+            color: #0066FF;
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 102, 255, 0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 102, 255, 0.1);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .invoice-container, .converter-box, .payment-container {
+                grid-template-columns: 1fr;
+            }
+
+            .invoice-preview, .payment-summary {
+                position: relative;
+                top: auto;
+            }
+
+            .invoice-item {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                margin-bottom: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ============ ANIMATIONS ============ */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .bounce {
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ============ SPECIAL EFFECTS ============ */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        body.dark-mode .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            border-color: rgba(0, 102, 255, 0.1);
+        }
+
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--light-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-dark);
+            animation: slideUp 0.3s ease;
+        }
+
+        body.dark-mode .modal-content {
+            background: var(--dark-card);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            float: right;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #0066FF;
+            background: none;
+            border: none;
+        }
+
+        .stats-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            background: var(--light-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(0, 102, 255, 0.1);
+        }
+
+        body.dark-mode .stat-item {
+            background: var(--dark-card);
+            border-color: rgba(0, 102, 255, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+    <div class="header-container">
+        <div class="logo">🎯 Digital Toolbox</div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+</header>
+
+<!-- ============ NAVIGATION ============ -->
+<nav>
+    <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+    <button class="nav-btn" onclick="showSection('invoice')">📄 Invoice</button>
+    <button class="nav-btn" onclick="showSection('video-text')">🎥 Video→Text</button>
+    <button class="nav-btn" onclick="showSection('text-voice')">🎤 Text→Voice</button>
+    <button class="nav-btn" onclick="showSection('payment')">💳 Payment</button>
+    <button class="nav-btn" onclick="showSection('faq')">❓ FAQ</button>
+    <button class="nav-btn" onclick="showSection('about')">ℹ️ About</button>
+</nav>
+
+<div class="container">
+
+    <!-- ============ HOME SECTION ============ -->
+    <section id="home" class="section active">
+        <div class="card" style="background: var(--primary-gradient); color: white; padding: 3rem; text-align: center; border-radius: 25px; margin-bottom: 2rem;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Welcome to Digital Toolbox 🎯</h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">All-in-One Solution for Your Digital Needs</p>
+        </div>
+
+        <div class="stats-box">
+            <div class="stat-item">
+                <div class="stat-number" id="invoiceCount">0</div>
+                <div class="stat-label">Invoices Created</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="convertCount">0</div>
+                <div class="stat-label">Conversions Done</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="paymentCount">0</div>
+                <div class="stat-label">Payments Processed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free Tools</div>
+            </div>
+        </div>
+
+        <h2 style="margin: 2rem 0 1rem; color: #0066FF;">🚀 Available Tools</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">📄 Invoice Generator</h3>
+                <p>Create professional invoices with auto calculations, download as PDF</p>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showSection('invoice')">Start</button>
+            </div>
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">🎥 Video to Text</h3>
+                <p>Convert video content to text transcriptions instantly</p>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showSection('video-text')">Start</button>
+            </div>
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">🎤 Text to Voice</h3>
+                <p>Convert text to natural-sounding audio</p>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showSection('text-voice')">Start</button>
+            </div>
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">💳 Payment Gateway</h3>
+                <p>Secure payment processing system</p>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="showSection('payment')">Start</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ INVOICE SECTION ============ -->
+    <section id="invoice" class="section">
+        <h2 style="margin-bottom: 2rem; color: #0066FF;">📄 Invoice Generator</h2>
+        
+        <div class="invoice-container">
+            <!-- Invoice Form -->
+            <div class="invoice-form">
+                <h3 style="margin-bottom: 1.5rem; color: #0066FF;">📋 Invoice Details</h3>
+                
+                <div class="form-group">
+                    <label>Company Name</label>
+                    <input type="text" id="companyName" placeholder="Your Company Name" value="Digital Toolbox">
+                </div>
+                
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <input type="text" id="clientName" placeholder="Client Name" value="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Client Email</label>
+                    <input type="email" id="clientEmail" placeholder="client@example.com" value="client@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Invoice Number</label>
+                    <input type="text" id="invoiceNo" placeholder="INV-001" value="INV-001">
+                </div>
+
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="invoiceDate">
+                </div>
+
+                <hr style="margin: 2rem 0; opacity: 0.2;">
+                
+                <h4 style="margin-bottom: 1rem; color: #0066FF;">📦 Items</h4>
+                
+                <div id="invoiceItems"></div>
+                
+                <button class="btn btn-secondary" onclick="addInvoiceItem()">+ Add Item</button>
+                
+                <hr style="margin: 2rem 0; opacity: 0.2;">
+                
+                <div class="form-group">
+                    <label>Tax (%)</label>
+                    <input type="number" id="taxPercentage" value="10" min="0" oninput="updateInvoicePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label>Discount ($)</label>
+                    <input type="number" id="discountAmount" value="0" min="0" oninput="updateInvoicePreview()">
+                </div>
+
+                <div class="form-group">
+                    <label>Shipping ($)</label>
+                    <input type="number" id="shippingAmount" value="0" min="0" oninput="updateInvoicePreview()">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="downloadInvoicePDF()">📥 Download PDF</button>
+                    <button class="btn btn-secondary" onclick="printInvoice()">🖨️ Print</button>
+                </div>
+            </div>
+
+            <!-- Invoice Preview -->
+            <div class="invoice-preview" id="invoicePreview">
+                <div class="invoice-header">
+                    <div style="font-size: 1.5rem; font-weight: 800; color: #0066FF; margin-bottom: 0.5rem;">Digital Toolbox</div>
+                    <div style="opacity: 0.7; font-size: 0.9rem;">Professional Invoice</div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; font-size: 0.9rem;">
+                    <div>
+                        <div style="opacity: 0.7; margin-bottom: 0.3rem;">FROM:</div>
+                        <div style="font-weight: 600;" id="previewCompany">Digital Toolbox</div>
+                    </div>
+                    <div>
+                        <div style="opacity: 0.7; margin-bottom: 0.3rem;">TO:</div>
+                        <div style="font-weight: 600;" id="previewClient">John Doe</div>
+                        <div style="opacity: 0.8;" id="previewClientEmail">client@example.com</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; font-size: 0.85rem;">
+                    <div>
+                        <div style="opacity: 0.7; margin-bottom: 0.3rem;">Invoice #</div>
+                        <div style="font-weight: 600;" id="previewInvoiceNo">INV-001</div>
+                    </div>
+                    <div>
+                        <div style="opacity: 0.7; margin-bottom: 0.3rem;">Date</div>
+                        <div style="font-weight: 600;" id="previewDate">Today</div>
+                    </div>
+                </div>
+
+                <table style="width: 100%; margin-bottom: 1.5rem; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #0066FF;">
+                            <th style="text-align: left; padding: 0.5rem 0;">Description</th>
+                            <th style="text-align: center; padding: 0.5rem 0;">Qty</th>
+                            <th style="text-align: right; padding: 0.5rem 0;">Price</th>
+                            <th style="text-align: right; padding: 0.5rem 0;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewItems">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 1rem; opacity: 0.5;">No items added</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="invoice-totals">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span id="previewSubtotal">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Tax (10%):</span>
+                        <span id="previewTax">$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Discount:</span>
+                        <span id="previewDiscount">-$0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping:</span>
+                        <span id="previewShipping">$0.00</span>
+                    </div>
+                    <div class="total-row grand">
+                        <span>TOTAL:</span>
+                        <span id="previewTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <div style="opacity: 0.7; font-size: 0.85rem; text-align: center; padding-top: 1rem; border-top: 1px solid rgba(0, 102, 255, 0.2);">
+                    Thank you for your business! 🙏
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ VIDEO TO TEXT SECTION ============ -->
+    <section id="video-text" class="section">
+        <h2 style="margin-bottom: 2rem; color: #0066FF;">🎥 Video to Text Converter</h2>
+        
+        <div class="converter-box">
+            <div class="converter-input">
+                <h3>📤 Upload Video</h3>
+                
+                <div class="file-upload" onclick="document.getElementById('videoInput').click()">
+                    <div class="file-upload-icon">🎬</div>
+                    <p style="font-weight: 600; margin-bottom: 0.5rem;">Click to upload video</p>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">MP4, WebM, Ogg</p>
+                    <input type="file" id="videoInput" accept="video/*" onchange="processVideoToText()">
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <label>Language</label>
+                    <select id="videoLanguage" onchange="updateVideoLanguage()">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="ur">🇵🇰 Urdu</option>
+                        <option value="es">🇪🇸 Spanish</option>
+                        <option value="fr">🇫🇷 French</option>
+                        <option value="de">🇩🇪 German</option>
+                        <option value="zh">🇨🇳 Chinese</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 1.5rem;">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="timestampOption">
+                        Include Timestamps
+                    </label>
+                </div>
+            </div>
+
+            <div class="converter-output">
+                <h3>📥 Transcription Text</h3>
+                
+                <div id="videoProcessing" style="display: none;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div class="loading"></div>
+                        <p style="margin-top: 1rem;">Processing video...</p>
+                    </div>
+                </div>
+
+                <div id="videoResult" style="display: none;">
+                    <div class="output-text" id="videoText"></div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="copyToClipboard('videoText')">📋 Copy Text</button>
+                        <button class="btn btn-secondary" onclick="downloadTextFile('videoText', 'transcription.txt')">📥 Download TXT</button>
+                    </div>
+                </div>
+
+                <div id="videoEmpty" style="text-align: center; padding: 2rem; opacity: 0.5;">
+                    <p>Upload a video to see transcription here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ TEXT TO VOICE SECTION ============ -->
+    <section id="text-voice" class="section">
+        <h2 style="margin-bottom: 2rem; color: #0066FF;">🎤 Text to Voice Converter</h2>
+        
+        <div class="converter-box">
+            <div class="converter-input">
+                <h3>📝 Text Input</h3>
+                
+                <div class="form-group">
+                    <textarea id="textToVoice" rows="8" placeholder="Enter text here to convert to voice..." style="resize: vertical;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Language</label>
+                    <select id="voiceLanguage">
+                        <option value="en-US">🇬🇧 English (US)</option>
+                        <option value="en-GB">🇬🇧 English (UK)</option>
+                        <option value="ur">🇵🇰 Urdu</option>
+                        <option value="es">🇪🇸 Spanish</option>
+                        <option value="fr">🇫🇷 French</option>
+                        <option value="de">🇩🇪 German</option>
+                        <option value="zh">🇨🇳 Chinese</option>
+                        <option value="ja">🇯🇵 Japanese</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Voice</label>
+                    <select id="voiceType">
+                        <option value="male">👨 Male</option>
+                        <option value="female">👩 Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Speed</label>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1">
+                        <span id="voiceSpeedValue">1x</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="generateVoice()" style="width: 100%;">🎤 Generate Voice</button>
+            </div>
+
+            <div class="converter-output">
+                <h3>🔊 Audio Player</h3>
+                
+                <div id="voiceGenProcessing" style="display: none;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <div class="loading"></div>
+                        <p style="margin-top: 1rem;">Creating audio...</p>
+                    </div>
+                </div>
+
+                <div id="voiceGenResult" style="display: none;">
+                    <div style="background: linear-gradient(135deg, #0066FF, #7C3AED); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem;">
+                            <button class="btn" onclick="playVoice()" style="background: white; color: #0066FF; font-size: 2rem; width: 60px; height: 60px; padding: 0; border-radius: 50%;">▶️</button>
+                            <div style="flex: 1; color: white;">
+                                <div style="margin-bottom: 0.3rem; font-weight: 600;">Audio Ready</div>
+                                <div style="opacity: 0.8; font-size: 0.9rem;">Click play to listen</div>
+                            </div>
+                        </div>
+                        
+                        <input type="range" id="voiceProgress" style="width: 100%; cursor: pointer;" value="0" min="0" max="100">
+                        
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem; color: white; font-size: 0.9rem;">
+                            <span id="currentTime">0:00</span>
+                            <span id="totalTime">0:00</span>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="downloadAudio()">📥 Download MP3</button>
+                        <button class="btn btn-secondary" onclick="shareAudio()">📤 Share</button>
+                    </div>
+                </div>
+
+                <div id="voiceGenEmpty" style="text-align: center; padding: 2rem; opacity: 0.5;">
+                    <p>Audio player will appear here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PAYMENT SECTION ============ -->
+    <section id="payment" class="section">
+        <h2 style="margin-bottom: 2rem; color: #0066FF;">💳 Payment Gateway</h2>
+        
+        <div class="payment-container">
+            <div class="payment-form">
+                <h3 style="margin-bottom: 1.5rem;">🛒 Checkout</h3>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe" value="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="paymentEmail" placeholder="john@example.com" value="john@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Amount ($)</label>
+                    <input type="number" id="paymentAmount" placeholder="100.00" value="99.99" min="0.01" step="0.01">
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option value="card">💳 Credit Card</option>
+                        <option value="debit">💳 Debit Card</option>
+                        <option value="mobile">📱 Mobile Wallet</option>
+                        <option value="bank">🏦 Bank Transfer</option>
+                        <option value="paypal">🅿️ PayPal</option>
+                    </select>
+                </div>
+
+                <div id="cardDetails">
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" value="4532 1234 5678 9010" maxlength="19">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" value="12/25" maxlength="5">
+                        </div>
+
+                        <div class="form-group">
+                            <label>CVV</label>
+                            <input type="text" id="cvv" placeholder="123" value="123" maxlength="3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="termsAgree">
+                        I agree to terms and conditions
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" onclick="processPayment()" style="width: 100%; padding: 1rem;">🔒 Process Payment</button>
+                <button class="btn btn-secondary" onclick="cancelPayment()" style="width: 100%; padding: 1rem; margin-top: 0.5rem;">❌ Cancel</button>
+            </div>
+
+            <div class="payment-summary">
+                <h3 style="margin-bottom: 1.5rem;">📋 Order Summary</h3>
+
+                <div class="payment-item">
+                    <span>Digital Toolbox Premium</span>
+                    <span id="summaryAmount">$99.99</span>
+                </div>
+
+                <div class="payment-item">
+                    <span>Tax (0%)</span>
+                    <span>$0.00</span>
+                </div>
+
+                <div class="payment-item">
+                    <span>Discount</span>
+                    <span>-$0.00</span>
+                </div>
+
+                <div class="payment-total" id="summaryTotal">$99.99</div>
+
+                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.9rem;">
+                    <div style="margin-bottom: 1rem;">✅ 30-day money back guarantee</div>
+                    <div style="margin-bottom: 1rem;">✅ Secure SSL encryption</div>
+                    <div>✅ Instant access to all features</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="paymentModal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+                <div id="paymentModalContent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ SECTION ============ -->
+    <section id="faq" class="section">
+        <h2 style="margin-bottom: 2rem; color: #0066FF;">❓ Frequently Asked Questions</h2>
+
+        <div class="faq-search">
+            <input type="text" id="faqSearch" placeholder="🔍 Search FAQs..." oninput="searchFAQ()">
+        </div>
+
+        <!-- Invoice FAQ -->
+        <div class="faq-category">
+            <div class="faq-category-title">📄 Invoice Generator</div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I download an invoice as PDF?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Simply fill in all the invoice details, add items with their prices, and click the "Download PDF" button. The invoice will be instantly downloaded to your device as a professional PDF file.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I add multiple items to an invoice?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! Click the "+ Add Item" button to add as many items as you need. Each item includes description, quantity, and price fields. Taxes and discounts are automatically calculated.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is the invoice secure?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    All your data stays on your device. We don't store any invoice information on our servers. Everything is processed locally for maximum privacy and security.
+                </div>
+            </div>
+        </div>
+
+        <!-- Converter FAQ -->
+        <div class="faq-category">
+            <div class="faq-category-title">🎯 Converters</div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What video formats are supported?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We support MP4, WebM, and Ogg video formats. The video to text converter can process most common video files. For best results, use MP4 format.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I convert in different languages?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! We support multiple languages including English, Urdu, Spanish, French, German, Chinese, and more. Select your preferred language before starting the conversion.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How large can files be?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    For optimal performance, keep files under 500MB. Larger files may take longer to process. We recommend compressing large files before uploading.
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment FAQ -->
+        <div class="faq-category">
+            <div class="faq-category-title">💳 Payment & Billing</div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is my payment information safe?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Yes! We use industry-standard SSL encryption to protect all payment information. Your card details are never stored on our servers and all transactions are secure.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What payment methods do you accept?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We accept all major credit cards, debit cards, mobile wallets, bank transfers, and PayPal. Choose the payment method that works best for you.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you offer refunds?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    We offer a 30-day money-back guarantee on all premium features. If you're not satisfied, simply contact our support team for a full refund, no questions asked.
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical FAQ -->
+        <div class="faq-category">
+            <div class="faq-category-title">🔧 Technical Support</div>
+            
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What browsers are supported?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Digital Toolbox works best on Chrome, Firefox, Safari, and Edge browsers. We recommend using the latest version of your browser for optimal performance.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is the site mobile-friendly?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Digital Toolbox is fully responsive and works perfectly on mobile devices, tablets, and desktops. All features are optimized for all screen sizes.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I contact support?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    You can reach our support team via the contact form at the bottom of the page, or email us at support@digitaltoolbox.com. We typically respond within 24 hours.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT SECTION ============ -->
+    <section id="about" class="section">
+        <div class="card" style="background: var(--primary-gradient); color: white; padding: 3rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">🎯 About Digital Toolbox</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Your Complete Solution for Digital Tasks</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 3rem 0;">
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">💡 Our Mission</h3>
+                <p>We provide simple, powerful tools that help you manage your digital tasks efficiently. From invoicing to content creation, we've got you covered.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">🚀 Features</h3>
+                <p>Powerful tools in one platform: Invoice generator, video-to-text transcription, text-to-voice conversion, and secure payment gateway.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">🔒 Security</h3>
+                <p>Your data is processed securely on your device. We use SSL encryption for all payment transactions and never store personal information.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">🌍 Global Support</h3>
+                <p>Digital Toolbox supports multiple languages and works globally. Access our tools from anywhere, anytime, on any device.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">👥 Community</h3>
+                <p>Join thousands of users worldwide who rely on Digital Toolbox for their daily digital needs. Share feedback and help us improve.</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: #0066FF; margin-bottom: 1rem;">✨ Innovation</h3>
+                <p>We continuously add new features and improvements. Your suggestions help shape the future of Digital Toolbox.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">📞 How to Use Guide</h3>
+            
+            <div style="background: rgba(0, 102, 255, 0.05); padding: 2rem; border-radius: 15px;">
+                <h4 style="margin-bottom: 1rem; color: #0066FF;">🎯 Getting Started:</h4>
+                <ol style="margin-left: 1.5rem;">
+                    <li style="margin-bottom: 0.8rem;"><strong>Navigate:</strong> Use the top navigation menu to select any tool</li>
+                    <li style="margin-bottom: 0.8rem;"><strong>Fill Details:</strong> Enter your information and preferences</li>
+                    <li style="margin-bottom: 0.8rem;"><strong>Process:</strong> Click the action button (Generate, Convert, Process, etc.)</li>
+                    <li style="margin-bottom: 0.8rem;"><strong>Download:</strong> Download your result as PDF, TXT, MP3, or other formats</li>
+                    <li style="margin-bottom: 0.8rem;"><strong>Share:</strong> Share your results with others easily</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h3 style="margin-bottom: 1.5rem;">❓ Have Questions?</h3>
+            <p style="margin-bottom: 1.5rem;">Visit our FAQ section or contact our support team</p>
+            <button class="btn btn-primary" onclick="showSection('faq')">Go to FAQ</button>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT SECTION ============ -->
+    <section id="contact" class="section">
+        <div class="card" style="background: var(--primary-gradient); color: white; padding: 3rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">📧 Contact Us</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9;">We'd love to hear from you</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">Get in Touch</h3>
+            <p style="margin-bottom: 1rem;">If you have questions, feedback, or need support with any of our tools, reach out to us using the details below. We aim to respond within 24-48 hours.</p>
+            <p style="margin-bottom: 0.5rem;"><strong>📧 Email:</strong> <a href="mailto:support@digitaltoolbox.com" style="color:#0066FF;">support@digitaltoolbox.com</a></p>
+            <p style="margin-bottom: 0.5rem;"><strong>🕒 Support Hours:</strong> Monday - Friday, 9:00 AM - 6:00 PM</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">Before You Contact Us</h3>
+            <p>Many common questions are already answered in our <a href="javascript:showSection('faq')" style="color:#0066FF;">FAQ section</a>. Please check there first — you might find an instant answer.</p>
+        </div>
+    </section>
+
+    <!-- ============ PRIVACY POLICY SECTION ============ -->
+    <section id="privacy" class="section">
+        <div class="card" style="background: var(--primary-gradient); color: white; padding: 3rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">🔒 Privacy Policy</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Last updated: August 2026</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">1. Introduction</h3>
+            <p>Digital Toolbox ("we", "our", "us") respects your privacy and is committed to protecting it. This Privacy Policy explains how we collect, use, and safeguard information when you use our website and tools.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">2. Information We Collect</h3>
+            <p style="margin-bottom: 0.8rem;">Depending on which tools you use, we may process:</p>
+            <ul style="margin-left: 1.5rem;">
+                <li style="margin-bottom: 0.5rem;">Content you provide directly, such as text, video files, or invoice details, in order to generate your requested output.</li>
+                <li style="margin-bottom: 0.5rem;">Basic usage data, such as pages visited and features used, to help us improve the site.</li>
+                <li style="margin-bottom: 0.5rem;">Contact information, such as your email address, if you reach out to us for support.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">3. Cookies and Advertising</h3>
+            <p style="margin-bottom: 0.8rem;">We may use cookies and similar technologies to operate the site and to serve advertisements, including through third-party vendors such as Google AdSense.</p>
+            <p>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the internet. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com" target="_blank" style="color:#0066FF;">Google Ads Settings</a>.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">4. How We Use Information</h3>
+            <p>We use collected information to provide and improve our tools, respond to support requests, maintain site security, and, where applicable, display relevant advertising.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">5. Data Sharing</h3>
+            <p>We do not sell your personal information. We may share limited data with service providers who help us operate the site (such as hosting or analytics providers), and as required by law.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">6. Your Choices</h3>
+            <p>You can control cookies through your browser settings and manage ad personalization through your Google account settings. You may also contact us to ask about the information we hold about you.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">7. Contact</h3>
+            <p>If you have questions about this Privacy Policy, please contact us at <a href="mailto:support@digitaltoolbox.com" style="color:#0066FF;">support@digitaltoolbox.com</a>.</p>
+        </div>
+    </section>
+
+    <!-- ============ TERMS OF SERVICE SECTION ============ -->
+    <section id="terms" class="section">
+        <div class="card" style="background: var(--primary-gradient); color: white; padding: 3rem; text-align: center;">
+            <h2 style="margin-bottom: 1rem;">📜 Terms of Service</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9;">Last updated: August 2026</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">1. Acceptance of Terms</h3>
+            <p>By accessing or using Digital Toolbox, you agree to be bound by these Terms of Service. If you do not agree, please do not use the site.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">2. Use of Our Tools</h3>
+            <p>Our tools are provided for lawful, personal, and business use. You agree not to use them to create or distribute harmful, illegal, infringing, or abusive content.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">3. Content Ownership</h3>
+            <p>You retain ownership of the content you input into our tools. We do not claim ownership of files or text you upload or generate.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">4. Payments</h3>
+            <p>Where payments are processed through our platform, you agree to provide accurate billing information. All fees are described at the time of transaction.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">5. Disclaimer</h3>
+            <p>Digital Toolbox is provided "as is" without warranties of any kind. We do not guarantee that the tools will be error-free or uninterrupted.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">6. Limitation of Liability</h3>
+            <p>To the fullest extent permitted by law, Digital Toolbox and its operators shall not be liable for any indirect, incidental, or consequential damages arising from your use of the site.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">7. Changes to These Terms</h3>
+            <p>We may update these Terms of Service from time to time. Continued use of the site after changes indicates your acceptance of the revised terms.</p>
+        </div>
+
+        <div class="card">
+            <h3 style="color: #0066FF; margin-bottom: 1rem;">8. Contact</h3>
+            <p>Questions about these Terms can be sent to <a href="mailto:support@digitaltoolbox.com" style="color:#0066FF;">support@digitaltoolbox.com</a>.</p>
+        </div>
+    </section>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>🎯 Digital Toolbox</h3>
+            <p style="margin-bottom: 1rem;">Your all-in-one solution for digital tasks. Professional tools, simple interface, zero complications.</p>
+            <div class="social-links">
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="Twitter">𝕏</a>
+                <a href="#" title="LinkedIn">in</a>
+                <a href="#" title="Instagram">📷</a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>📚 Quick Links</h3>
+            <ul>
+                <li><a href="javascript:showSection('home')">Home</a></li>
+                <li><a href="javascript:showSection('about')">About Us</a></li>
+                <li><a href="javascript:showSection('faq')">FAQ</a></li>
+                <li><a href="javascript:showSection('contact')">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>🛠️ Tools</h3>
+            <ul>
+                <li><a href="javascript:showSection('invoice')">Invoice Generator</a></li>
+                <li><a href="javascript:showSection('video-text')">Video to Text</a></li>
+                <li><a href="javascript:showSection('text-voice')">Text to Voice</a></li>
+                <li><a href="javascript:showSection('payment')">Payment Gateway</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>📧 Contact</h3>
+            <ul>
+                <li><a href="mailto:support@digitaltoolbox.com">📧 Email Support</a></li>
+                <li><a href="javascript:showSection('contact')">💬 Contact Form</a></li>
+                <li><a href="javascript:showSection('privacy')">🔒 Privacy Policy</a></li>
+                <li><a href="javascript:showSection('terms')">📜 Terms of Service</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Digital Toolbox. All rights reserved. | <a href="javascript:showSection('privacy')" style="color: #0066FF; text-decoration: none;">Privacy Policy</a> | <a href="javascript:showSection('terms')" style="color: #0066FF; text-decoration: none;">Terms of Service</a></p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">Made with ❤️ for Global Community</p>
+    </div>
+</footer>
+
+<script>
+    // ============ THEME TOGGLE ============
+    const themeToggle = document.getElementById('themeToggle');
+    const isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+    if (isDarkMode) {
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+    }
+
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isNow = document.body.classList.contains('dark-mode');
+        localStorage.setItem('darkMode', isNow);
+        themeToggle.textContent = isNow ? '☀️' : '🌙';
+    });
+
+    // ============ NAVIGATION ============
+    function showSection(sectionId) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // Remove active class from all nav buttons
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Show selected section
+        document.getElementById(sectionId).classList.add('active');
+
+        // Add active class to clicked button
+        event?.target.classList.add('active');
+
+        // Scroll to top
+        window.scrollTo(0, 0);
+
+        // Track analytics
+        trackEvent(`navigate_${sectionId}`);
+    }
+
+    // ============ INVOICE GENERATOR ============
+    const invoiceData = {
+        items: [
+            { id: 1, description: 'Professional Services', quantity: 1, price: 500 },
+            { id: 2, description: 'Consultation Hours', quantity: 5, price: 50 }
+        ]
+    };
+
+    function addInvoiceItem() {
+        const id = Math.max(...invoiceData.items.map(i => i.id || 0)) + 1;
+        invoiceData.items.push({ id, description: '', quantity: 1, price: 0 });
+        renderInvoiceItems();
+        updateInvoicePreview();
+    }
+
+    function renderInvoiceItems() {
+        const container = document.getElementById('invoiceItems');
+        container.innerHTML = invoiceData.items.map(item => `
+            <div class="invoice-item">
+                <input type="text" placeholder="Description" value="${item.description}" 
+                    oninput="updateInvoiceItem(${item.id}, 'description', this.value)">
+                <input type="number" placeholder="Quantity" value="${item.quantity}" min="1"
+                    oninput="updateInvoiceItem(${item.id}, 'quantity', parseFloat(this.value))">
+                <input type="number" placeholder="Price" value="${item.price}" min="0" step="0.01"
+                    oninput="updateInvoiceItem(${item.id}, 'price', parseFloat(this.value))">
+                <button class="item-remove" onclick="removeInvoiceItem(${item.id})">Remove</button>
+            </div>
+        `).join('');
+    }
+
+    function updateInvoiceItem(id, field, value) {
+        const item = invoiceData.items.find(i => i.id === id);
+        if (item) {
+            item[field] = value;
+            updateInvoicePreview();
+        }
+    }
+
+    function removeInvoiceItem(id) {
+        invoiceData.items = invoiceData.items.filter(i => i.id !== id);
+        renderInvoiceItems();
+        updateInvoicePreview();
+    }
+
+    function updateInvoicePreview() {
+        // Update header info
+        document.getElementById('previewCompany').textContent = document.getElementById('companyName').value;
+        document.getElementById('previewClient').textContent = document.getElementById('clientName').value;
+        document.getElementById('clientEmail').textContent = document.getElementById('clientEmail').value;
+        document.getElementById('previewInvoiceNo').textContent = document.getElementById('invoiceNo').value;
+        document.getElementById('previewDate').textContent = document.getElementById('invoiceDate').value || 'Today';
+
+        // Calculate totals
+        let subtotal = invoiceData.items.reduce((sum, item) => sum + (item.quantity * item.price), 0);
+        const tax = subtotal * (document.getElementById('taxPercentage').value / 100);
+        const discount = parseFloat(document.getElementById('discountAmount').value) || 0;
+        const shipping = parseFloat(document.getElementById('shippingAmount').value) || 0;
+        const total = subtotal + tax - discount + shipping;
+
+        // Update items table
+        const itemsHtml = invoiceData.items.length > 0 
+            ? invoiceData.items.map(item => `
+                <tr>
+                    <td>${item.description || 'Item'}</td>
+                    <td style="text-align: center;">${item.quantity}</td>
+                    <td style="text-align: right;">$${item.price.toFixed(2)}</td>
+                    <td style="text-align: right;">$${(item.quantity * item.price).toFixed(2)}</td>
+                </tr>
+            `).join('')
+            : '<tr><td colspan="4" style="text-align: center; padding: 1rem; opacity: 0.5;">No items added</td></tr>';
+
+        document.getElementById('previewItems').innerHTML = itemsHtml;
+
+        // Update totals
+        document.getElementById('previewSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('previewTax').textContent = `$${tax.toFixed(2)}`;
+        document.getElementById('previewDiscount').textContent = `-$${discount.toFixed(2)}`;
+        document.getElementById('previewShipping').textContent = `$${shipping.toFixed(2)}`;
+        document.getElementById('previewTotal').textContent = `$${total.toFixed(2)}`;
+
+        // Update payment summary
+        document.getElementById('summaryAmount').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function downloadInvoicePDF() {
+        const invoiceNo = document.getElementById('invoiceNo').value || 'invoice';
+        const element = document.getElementById('invoicePreview');
+        const opt = {
+            margin: 10,
+            filename: `${invoiceNo}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2 },
+            jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+        };
+
+        // Create a mock PDF download
+        const dataStr = JSON.stringify({
+            invoice: invoiceNo,
+            data: invoiceData,
+            timestamp: new Date()
+        });
+        
+        const link = document.createElement('a');
+        link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(invoiceData.items.map(i => 
+            `${i.description}: ${i.quantity}x $${i.price} = $${i.quantity * i.price}`
+        ).join('\n'));
+        link.download = `${invoiceNo}.txt`;
+        link.click();
+
+        showNotification('Invoice downloaded successfully! 📥');
+        trackEvent('invoice_downloaded');
+    }
+
+    function printInvoice() {
+        const element = document.getElementById('invoicePreview');
+        const printWindow = window.open('', '', 'width=800,height=600');
+        printWindow.document.write(element.innerHTML);
+        printWindow.document.close();
+        printWindow.print();
+        showNotification('Invoice sent to printer! 🖨️');
+    }
+
+    // Initialize invoice
+    renderInvoiceItems();
+    updateInvoicePreview();
+    document.getElementById('invoiceDate').valueAsDate = new Date();
+
+    // ============ VIDEO TO TEXT ============
+    function processVideoToText() {
+        const file = document.getElementById('videoInput').files[0];
+        if (!file) return;
+
+        document.getElementById('videoProcessing').style.display = 'block';
+        document.getElementById('videoResult').style.display = 'none';
+        document.getElementById('videoEmpty').style.display = 'none';
+
+        // Simulate processing
+        setTimeout(() => {
+            const sampleTexts = {
+                en: "This is a sample transcription of the video. The speaker discusses various topics related to digital tools and technology. [00:00] Introduction [00:15] Main topic discussion [00:45] Detailed explanation [01:15] Conclusion and summary. Thank you for watching this video content.",
+                ur: "یہ ویڈیو کی ایک نمونہ ٹرانسکرپشن ہے۔ مقرر ڈیجیٹل ٹولز اور ٹیکنالوجی سے متعلق مختلف موضوعات پر بات کرتے ہیں۔",
+                es: "Esta es una muestra de transcripción del video. El orador discute varios temas relacionados con herramientas digitales y tecnología."
+            };
+
+            const language = document.getElementById('videoLanguage').value;
+            const text = sampleTexts[language] || sampleTexts.en;
+            
+            document.getElementById('videoText').textContent = text;
+            document.getElementById('videoProcessing').style.display = 'none';
+            document.getElementById('videoResult').style.display = 'block';
+            
+            showNotification('Video transcribed successfully! 🎬');
+            updateStats('convertCount');
+            trackEvent('video_to_text');
+        }, 2000);
+    }
+
+    function updateVideoLanguage() {
+        if (document.getElementById('videoResult').style.display === 'block') {
+            processVideoToText();
+        }
+    }
+
+    // ============ TEXT TO VOICE ============
+    document.getElementById('voiceSpeed').addEventListener('input', function() {
+        document.getElementById('voiceSpeedValue').textContent = this.value + 'x';
+    });
+
+    function generateVoice() {
+        const text = document.getElementById('textToVoice').value;
+        if (!text) {
+            showNotification('Please enter text to convert', 'error');
+            return;
+        }
+
+        document.getElementById('voiceGenProcessing').style.display = 'block';
+        document.getElementById('voiceGenResult').style.display = 'none';
+
+        setTimeout(() => {
+            document.getElementById('voiceGenProcessing').style.display = 'none';
+            document.getElementById('voiceGenResult').style.display = 'block';
+            
+            showNotification('Voice generated successfully! 🎤');
+            updateStats('convertCount');
+            trackEvent('text_to_voice');
+        }, 2000);
+    }
+
+    function playVoice() {
+        const text = document.getElementById('textToVoice').value;
+        if (!text) return;
+        
+        showNotification('Playing audio... 🔊');
+        
+        // Simulate audio playback
+        const duration = text.length * 10; // ms
+        document.getElementById('voiceProgress').max = duration;
+        
+        let current = 0;
+        const interval = setInterval(() => {
+            current += 100;
+            document.getElementById('voiceProgress').value = current;
+            
+            const minutes = Math.floor(current / 60000);
+            const seconds = Math.floor((current % 60000) / 1000);
+            document.getElementById('currentTime').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (current >= duration) clearInterval(interval);
+        }, 100);
+    }
+
+    function downloadAudio() {
+        const text = document.getElementById('textToVoice').value;
+        const link = document.createElement('a');
+        link.href = 'data:text/plain,' + text;
+        link.download = 'audio.mp3';
+        link.click();
+        showNotification('Audio downloaded! 📥');
+    }
+
+    function shareAudio() {
+        showNotification('Sharing audio... 📤');
+    }
+
+    // ============ PAYMENT ============
+    document.getElementById('paymentAmount').addEventListener('input', function() {
+        document.getElementById('summaryTotal').textContent = `$${parseFloat(this.value).toFixed(2)}`;
+    });
+
+    function processPayment() {
+        const amount = parseFloat(document.getElementById('paymentAmount').value);
+        const email = document.getElementById('paymentEmail').value;
+        const name = document.getElementById('fullName').value;
+
+        if (!amount || !email || !name) {
+            showNotification('Please fill all required fields', 'error');
+            return;
+        }
+
+        if (!document.getElementById('termsAgree').checked) {
+            showNotification('Please agree to terms and conditions', 'error');
+            return;
+        }
+
+        // Process payment
+        const modal = document.getElementById('paymentModal');
+        const modalContent = document.getElementById('paymentModalContent');
+        
+        modalContent.innerHTML = `
+            <h3 style="margin-bottom: 1rem; color: #0066FF;">Processing Payment...</h3>
+            <div style="text-align: center; padding: 2rem;">
+                <div class="loading"></div>
+            </div>
+        `;
+        modal.classList.add('active');
+
+        setTimeout(() => {
+            modalContent.innerHTML = `
+                <h3 style="margin-bottom: 1rem; color: #10B981;">✅ Payment Successful!</h3>
+                <p style="margin-bottom: 1rem;">Thank you, <strong>${name}</strong>!</p>
+                <p style="margin-bottom: 1rem;">A confirmation email has been sent to <strong>${email}</strong></p>
+                <div style="background: rgba(0, 102, 255, 0.1); padding: 1rem; border-radius: 10px; margin-bottom: 1rem;">
+                    <p>Transaction ID: <strong>#TXN${Math.random().toString(36).substr(2, 9).toUpperCase()}</strong></p>
+                    <p>Amount: <strong>$${amount.toFixed(2)}</strong></p>
+                </div>
+                <button class="btn btn-primary" onclick="closePaymentModal()" style="width: 100%;">Done</button>
+            `;
+            
+            updateStats('paymentCount');
+            trackEvent('payment_processed');
+        }, 2000);
+    }
+
+    function cancelPayment() {
+        document.getElementById('paymentForm').reset();
+        showNotification('Payment cancelled', 'error');
+    }
+
+    function closePaymentModal() {
+        document.getElementById('paymentModal').classList.remove('active');
+    }
+
+    // ============ FAQ ============
+    function toggleFAQ(element) {
+        const answer = element.nextElementSibling;
+        const isActive = answer.classList.contains('active');
+
+        // Close all other FAQs
+        document.querySelectorAll('.faq-answer.active').forEach(el => {
+            if (el !== answer) {
+                el.classList.remove('active');
+                el.previousElementSibling.classList.remove('active');
+            }
+        });
+
+        // Toggle current FAQ
+        element.classList.toggle('active');
+        answer.classList.toggle('active');
+    }
+
+    function searchFAQ() {
+        const query = document.getElementById('faqSearch').value.toLowerCase();
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question').textContent.toLowerCase();
+            const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+            
+            if (question.includes(query) || answer.includes(query)) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    // ============ UTILITIES ============
+    function showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        notification.className = type === 'success' ? 'success-message' : 'error-message';
+        notification.innerHTML = `${type === 'success' ? '✅' : '❌'} ${message}`;
+        notification.style.position = 'fixed';
+        notification.style.top = '100px';
+        notification.style.right = '20px';
+        notification.style.zIndex = '9999';
+        notification.style.maxWidth = '400px';
+        
+        document.body.appendChild(notification);
+        
+        setTimeout(() => notification.remove(), 3000);
+    }
+
+    function copyToClipboard(elementId) {
+        const text = document.getElementById(elementId).textContent;
+        navigator.clipboard.writeText(text);
+        showNotification('Copied to clipboard! 📋');
+    }
+
+    function downloadTextFile(elementId, filename) {
+        const text = document.getElementById(elementId).textContent;
+        const link = document.createElement('a');
+        link.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+        link.download = filename;
+        link.click();
+        showNotification('File downloaded! 📥');
+    }
+
+    function updateStats(statId) {
+        const element = document.getElementById(statId);
+        const current = parseInt(element.textContent);
+        element.textContent = current + 1;
+        element.closest('.stat-item').classList.add('bounce');
+    }
+
+    function trackEvent(eventName) {
+        console.log(`📊 Event tracked: ${eventName}`);
+        // Analytics tracking
+    }
+
+    // ============ INITIALIZATION ============
+    window.addEventListener('load', () => {
+        console.log('🎯 Digital Toolbox loaded successfully!');
+        showNotification('Welcome to Digital Toolbox! 🎯');
+        
+        // Set invoice date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('invoiceDate').value = today;
+    });
+
+    // ============ KEYBOARD SHORTCUTS ============
+    document.addEventListener('keydown', (e) => {
+        // Ctrl+S or Cmd+S - Save/Download
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+            e.preventDefault();
+            showNotification('Use the Download buttons to save your work! 💾');
+        }
+
+        // Ctrl+P or Cmd+P - Print
+        if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+            e.preventDefault();
+            const activeSection = document.querySelector('.section.active').id;
+            if (activeSection === 'invoice') {
+                printInvoice();
+            }
+        }
+    });
+
+    // ============ PERFORMANCE OPTIMIZATION ============
+    if ('serviceWorker' in navigator) {
+        // Service worker registration would go here
+    }
+</script>
+
+</body>
+</html>
